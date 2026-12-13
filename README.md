@@ -2,7 +2,10 @@
 
 StudyFlow is a MERN study-planning application that helps students organize study tasks, track completion, and monitor their progress from a dashboard.
 
-> **Repository and demo:** This project does not currently have a verified public GitHub repository or hosted demo URL. Replace `<your-repository-url>` in the clone command after publishing the repository.
+> **Repository and demo:** StudyFlow is a MERN stack application that helps students organize study tasks, track completion, and monitor learning progress through a responsive dashboard.
+>
+>##  Live Demo
+ Live : https://smart-study-tracker-application-okf.vercel.app/
 
 ## Features
 
@@ -54,7 +57,8 @@ The frontend runs on Vite's development server and sends API requests to `http:/
 1. Clone the repository after it has been published:
 
    ```sh
-   git clone <your-repository-url>
+   git clone https://github.com/Saicharan1221/Smart-Study-Tracker-Application.git
+
    cd Smart-Study-Tracker
    ```
 
