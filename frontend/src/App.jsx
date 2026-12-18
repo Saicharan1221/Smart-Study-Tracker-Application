@@ -4,7 +4,11 @@ import Login from "./components/Login";
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
-const TASKS_API_URL = "http://localhost:5000/api/tasks";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+const TASKS_API_URL = `${API_BASE_URL}/api/tasks`;
+
+// const TASKS_API_URL = "http://localhost:5000/api/tasks";
 
 function normalizeTask(task) {
   return {
@@ -60,7 +64,8 @@ async function requestProfile() {
   let response;
 
   try {
-    response = await fetch("http://localhost:5000/api/auth/me", {
+    // response = await fetch("http://localhost:5000/api/auth/me", {
+    response = await fetch(`${API_BASE_URL}/api/auth/me`, {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -423,7 +428,8 @@ const [isAuthenticated, setIsAuthenticated] = useState(false);
     <Signup
       onSwitch={() => setAuthScreen("login")}
       onSubmit={async (data) => {
-        const response = await fetch("http://localhost:5000/api/auth/signup", {
+        // const response = await fetch("http://localhost:5000/api/auth/signup", {
+          const response = await fetch(`${API_BASE_URL}/api/auth/signup`,{
           method: "POST",
           headers: {
             "Content-Type": "application/json"
@@ -443,7 +449,8 @@ const [isAuthenticated, setIsAuthenticated] = useState(false);
     <Login
       onSwitch={() => setAuthScreen("signup")}
       onSubmit={async (data) => {
-        const response = await fetch("http://localhost:5000/api/auth/login", {
+        // const response = await fetch("http://localhost:5000/api/auth/login", {
+        const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json"
